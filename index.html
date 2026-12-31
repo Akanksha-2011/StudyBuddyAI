@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudyBuddyAI — AI Study Planner</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <button class="brand" data-view="dashboard" aria-label="StudyBuddyAI dashboard">
+        <span class="brand-mark">S</span>
+        <span>StudyBuddyAI</span>
+      </button>
+
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">⌂</span><span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="notes">
+          <span class="nav-icon">▤</span><span>My notes</span>
+        </button>
+        <button class="nav-item" data-view="practice">
+          <span class="nav-icon">✓</span><span>Practice</span>
+        </button>
+        <button class="nav-item" data-view="flashcards">
+          <span class="nav-icon">◇</span><span>Flashcards</span>
+        </button>
+        <button class="nav-item" data-view="progress">
+          <span class="nav-icon">↗</span><span>Progress</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="plan-card">
+          <span class="plan-icon">✦</span>
+          <span><strong>AI Coach</strong><small>Personalized plan</small></span>
+        </button>
+        <button class="profile">
+          <span class="avatar">AR</span>
+          <span><strong>Alex Rivera</strong><small>Student</small></span>
+          <span>•••</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Thursday, December 31</p>
+          <h1 id="page-title">Good morning, Alex</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-button" aria-label="Notifications">♢<span class="notification-dot"></span></button>
+          <button class="primary-button" id="quick-add"><span>＋</span> Add notes</button>
+        </div>
+      </header>
+
+      <section id="dashboard-view" class="view active">
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span class="stat-icon lavender">◷</span>
+            <div><small>Study streak</small><strong>12 days</strong><p class="positive">↑ 3 days this week</p></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon peach">✓</span>
+            <div><small>Questions completed</small><strong id="questions-stat">48</strong><p>Last 7 days</p></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon mint">◎</span>
+            <div><small>Average accuracy</small><strong id="accuracy-stat">76%</strong><p class="positive">↑ 8% improvement</p></div>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="panel study-plan">
+            <div class="panel-header">
+              <div><p class="eyebrow">Today</p><h2>Your study plan</h2></div>
+              <button class="text-button" data-view="progress">View schedule →</button>
+            </div>
+            <div class="task-list">
+              <button class="task" data-task="epidemiology">
+                <span class="task-check"></span>
+                <span class="task-copy"><strong>Review epidemiology concepts</strong><small>Study guide · 25 min</small></span>
+                <span class="subject-tag purple">Epidemiology</span>
+              </button>
+              <button class="task" data-task="chemistry">
+                <span class="task-check"></span>
+                <span class="task-copy"><strong>Practice chemical equations</strong><small>10 questions · 20 min</small></span>
+                <span class="subject-tag green">Chemistry</span>
+              </button>
+              <button class="task" data-task="calculations">
+                <span class="task-check"></span>
+                <span class="task-copy"><strong>Complete SAT calculations</strong><small>Mixed practice · 30 min</small></span>
+                <span class="subject-tag orange">SAT Math</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="panel focus-card">
+            <div class="panel-header">
+              <div><p class="eyebrow">AI insight</p><h2>Focus area</h2></div>
+              <span class="spark">✦</span>
+            </div>
+            <p class="focus-topic">Relative risk</p>
+            <p class="focus-desc">You missed this 3 times in epidemiology practice.</p>
+            <div class="mastery">
+              <div><span>Mastery</span><strong>42%</strong></div>
+              <div class="progress-track"><span style="width:42%"></span></div>
+            </div>
+            <button class="secondary-button" data-view="practice">Start practice</button>
+          </article>
+        </div>
+
+        <div class="bottom-grid">
+          <article class="panel weak-card">
+            <div class="panel-header">
+              <div><p class="eyebrow">Personalized</p><h2>Topics to improve</h2></div>
+              <button class="text-button" data-view="progress">See all →</button>
+            </div>
+            <div class="topic-list">
+              <button class="topic-row" data-topic="Relative risk"><span class="topic-score red">42%</span><span><strong>Relative risk</strong><small>Epidemiology</small></span><span class="trend down">↓ 12%</span></button>
+              <button class="topic-row" data-topic="Stoichiometry"><span class="topic-score yellow">58%</span><span><strong>Stoichiometry</strong><small>Chemistry</small></span><span class="trend up">↑ 5%</span></button>
+              <button class="topic-row" data-topic="Proportions"><span class="topic-score blue">64%</span><span><strong>Proportions</strong><small>SAT calculations</small></span><span class="trend up">↑ 9%</span></button>
+            </div>
+          </article>
+          <article class="panel activity-card">
+            <div class="panel-header"><div><p class="eyebrow">Last 7 days</p><h2>Study activity</h2></div></div>
+            <div class="chart" aria-label="Weekly study activity chart">
+              <div class="bar-wrap"><span style="height:45%"></span><small>M</small></div>
+              <div class="bar-wrap"><span style="height:65%"></span><small>T</small></div>
+              <div class="bar-wrap"><span style="height:52%"></span><small>W</small></div>
+              <div class="bar-wrap"><span style="height:82%"></span><small>T</small></div>
+              <div class="bar-wrap"><span style="height:68%"></span><small>F</small></div>
+              <div class="bar-wrap"><span style="height:38%"></span><small>S</small></div>
+              <div class="bar-wrap today"><span style="height:58%"></span><small>S</small></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="notes-view" class="view">
+        <div class="page-grid">
+          <article class="panel notes-panel">
+            <div class="panel-header"><div><p class="eyebrow">Upload or paste</p><h2>Add class notes</h2></div></div>
+            <label class="dropzone" id="dropzone">
+              <input type="file" id="file-input" accept=".txt,.md,.pdf" />
+              <span class="upload-icon">↑</span>
+              <strong>Drop a file here or browse</strong>
+              <small>TXT, MD or PDF · up to 10 MB</small>
+            </label>
+            <textarea id="notes-input" placeholder="Or paste your notes here..." rows="9"></textarea>
+            <button class="primary-button full" id="generate-plan">Generate study plan <span>✦</span></button>
+          </article>
+          <article class="panel extracted-panel">
+            <div class="panel-header"><div><p class="eyebrow">AI analysis</p><h2>Key topics</h2></div></div>
+            <div id="topic-results" class="generated-topics">
+              <button class="generated-topic"><span>1</span><strong>Incidence and prevalence</strong><small>Epidemiology</small></button>
+              <button class="generated-topic"><span>2</span><strong>Molarity and concentration</strong><small>Chemistry</small></button>
+              <button class="generated-topic"><span>3</span><strong>Ratios and proportions</strong><small>SAT calculations</small></button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="practice-view" class="view">
+        <div class="practice-layout">
+          <article class="panel quiz-panel">
+            <div class="quiz-meta"><span id="quiz-subject">Epidemiology</span><strong id="quiz-count">Question 1 of 5</strong></div>
+            <div class="progress-track quiz-progress"><span id="quiz-progress" style="width:20%"></span></div>
+            <h2 id="quiz-question">A study reports 20 new cases in a population of 500 over one year. What is the incidence proportion?</h2>
+            <div id="answer-options" class="answer-options"></div>
+            <button class="primary-button full" id="check-answer" disabled>Check answer</button>
+          </article>
+          <aside class="panel quiz-side">
+            <p class="eyebrow">Session</p>
+            <div class="score-ring"><span id="session-score">0</span><small>correct</small></div>
+            <div class="quiz-stats"><p><span>Answered</span><strong id="answered-count">0</strong></p><p><span>Accuracy</span><strong id="live-accuracy">—</strong></p></div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="flashcards-view" class="view">
+        <div class="flashcard-layout">
+          <article class="flashcard" id="flashcard" tabindex="0" aria-label="Flip flashcard">
+            <div class="flashcard-inner">
+              <div class="flashcard-face front"><p class="eyebrow">Term</p><h2 id="card-term">Relative risk</h2><small>Click to reveal</small></div>
+              <div class="flashcard-face back"><p class="eyebrow">Definition</p><h2 id="card-definition">The ratio of risk in an exposed group to risk in an unexposed group.</h2></div>
+            </div>
+          </article>
+          <div class="card-controls">
+            <button class="icon-button large" id="previous-card" aria-label="Previous card">←</button>
+            <div><strong id="card-count">1 / 6</strong><small>Flashcards</small></div>
+            <button class="icon-button large" id="next-card" aria-label="Next card">→</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="progress-view" class="view">
+        <div class="progress-grid">
+          <article class="panel weekly-panel">
+            <div class="panel-header"><div><p class="eyebrow">December 25–31</p><h2>Weekly overview</h2></div><strong class="big-score">76%</strong></div>
+            <div class="large-chart">
+              <div class="line-chart" aria-label="Accuracy trend">
+                <svg viewBox="0 0 600 220" preserveAspectRatio="none"><defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c73dc" stop-opacity=".25"/><stop offset="1" stop-color="#7c73dc" stop-opacity="0"/></linearGradient></defs><path d="M20 170 C70 150 90 155 130 130 S220 90 260 115 S350 65 390 82 S480 50 580 35 L580 220 L20 220 Z" fill="url(#area)"/><path d="M20 170 C70 150 90 155 130 130 S220 90 260 115 S350 65 390 82 S480 50 580 35" fill="none" stroke="#7770d8" stroke-width="5" stroke-linecap="round"/></svg>
+              </div>
+              <div class="chart-labels"><span>Fri</span><span>Sat</span><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span></div>
+            </div>
+          </article>
+          <article class="panel schedule-panel">
+            <div class="panel-header"><div><p class="eyebrow">Next 7 days</p><h2>Study schedule</h2></div></div>
+            <div class="schedule-list">
+              <div><span>Fri</span><strong>Flashcards: Epidemiology</strong><small>15 min</small></div>
+              <div><span>Sat</span><strong>Chemistry equations</strong><small>30 min</small></div>
+              <div><span>Sun</span><strong>SAT calculation practice</strong><small>25 min</small></div>
+              <div><span>Mon</span><strong>Quiz: All subjects</strong><small>40 min</small></div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
