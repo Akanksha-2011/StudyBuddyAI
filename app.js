@@ -1,5 +1,5 @@
 const titles = {
-  dashboard: "Good morning, Alex",
+  dashboard: "Good morning, Akanksha",
   notes: "Add class notes",
   practice: "Practice quiz",
   flashcards: "Flashcards",
